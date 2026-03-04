@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mineros Enanos</title>
+
+    <style>
+
+        body{
+        }
+
+        .game-container{
+            background-color: rgb(157, 204, 123);
+            
+        }
+      
+        .mine-button{
+            background-color: rgb(0, 255, 106);
+           
+        }
+
+        .mine-button:hover{
+           
+        }
+
+        .mine-button:active{
+           
+        }
+
+        .stats{
+           
+        }
+
+        .progress-bar{
+            background-color: rgb(50, 47, 78);
+           
+            width:200px;
+            height: 30px;
+           
+        }
+
+        .progress-fill{
+            background-color: rgb(226, 255, 98);
+            width:0%;
+            height:100%
+        }
+
+        .descripcion{
+            font-size: 0.6rem;
+        }
+
+      
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Recoger Marihuana</h1>
+        <button class="mine-button" onclick="pep()">
+            <strong>Recoger</strong>
+        </button>
+        <div class="stats">
+            <p>Marihuana: <span id="potato">0</span> / <span id="maxStore">100</span></p>
+            <div class="progress-bar">
+                <div id="progressfill" class ="progress-fill" style="width: 0%;"></div>
+            </div>
+        </div>
+    </div>
+
+    
+   
+    <script>
+
+        //VARIABLES GENERALES
+        //Andres, entiendo lo que estas haciendo
+        let patatas = 0
+        let almacen_inicial = 100
+        let progreso_barra = 0
+
+        //VARIABLES ALMACEN
+        let nivelAlm = 0
+        let costeBaseAlm = 20
+        let costeAlm = costeBaseAlm
+        let maxStorage = almacen_inicial
+      
+        //VARIABLES TRABAJADORES
+        
+        
+
+        function pep(){
+            if(patatas < maxStorage)
+            {
+                 patatas = patatas + 1
+                 progreso_barra = patatas/almacen_inicial * 100
+            }
+           update()
+           
+        }
+        function update()
+        {
+             document.getElementById("potato").innerText = patatas
+            document.getElementById("maxStore").innerText = almacen_inicial
+            document.getElementById("progressfill").style.width = progreso_barra + "%"
+        }
+
+        
+
+    </script>
+    
+</body>
+</html>
